@@ -14,7 +14,7 @@ android {
   compileSdk = 36
 
   defaultConfig {
-    applicationId = "app.marlboroadvance.mpvex"
+    applicationId = "dev.jdx.player"
     minSdk = 26
     targetSdk = 36
     versionCode = 129
@@ -218,6 +218,7 @@ dependencies {
     exclude(group = "xpp3", module = "xpp3")
   }
   implementation(libs.nanohttpd)
+  implementation(libs.zxing.core)
   implementation(libs.lazycolumnscrollbar)
   implementation(libs.reorderable)
 }

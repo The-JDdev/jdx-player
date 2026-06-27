@@ -1,174 +1,109 @@
-![banner](fastlane/metadata/android/en-US/images/featureGraphic.png)
+<div align="center">
 
-# mpvExtended
-[![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/marlboro-advance/mpvex.svg?logo=github&label=GitHub&cacheSeconds=3600)](https://github.com/marlboro-advance/mpvex/releases/latest)
-[![GitHub all releases](https://img.shields.io/github/downloads/marlboro-advance/mpvex/total?logo=github&cacheSeconds=3600)](https://github.com/marlboro-advance/mpvex/releases/latest)
+# 🎬 JDx Player
 
+### Premium Kotlin/Compose Media Player for Android
 
-**mpvExtended is a fork of [mpv-android](https://github.com/mpv-android/mpv-android), built on the libmpv library. It aims
-to combine the powerful features of mpv with an easy to use interface and additional
-features.**
+**Built on mpvEx (MIT) — extended with AES-256 Privacy Vault, LocalSend Wi-Fi Transfer, Media Toolkit, and glassmorphic UI.**
 
-- Simpler and Easier to Use UI
-- Material3 Expressive Design
-- Advanced Configuration and Scripting
-- Enhanced Playback Features
-- Picture-in-Picture (PiP)
-- Background Playback
-- High-Quality Rendering
-- Network Streaming
-- File Management
-- Completely free and open source and without any ads or excessive permissions
-- Media picker with tree and folder view modes
-- External Subtitle support
-- Zoom gesture
-- External Audio support
-- Search Functionality
-- SMB/FTP/WebDAV support
-- Custom Playlist management support
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Android%207.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://www.android.com)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.3.20-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Engine](https://img.shields.io/badge/Engine-libmpv-FF8800?style=for-the-badge)](https://mpv.io)
 
-**This project is still in development and is expected to have bugs. Please report any bugs you find in
-the [Issues](https://github.com/marlboro-advance/mpvEx/issues) section.**
-
----
-
-## Installation
-
-### Stable Release
-Download the latest stable version from the [GitHub releases page](https://github.com/marlboro-advance/mpvEx/releases).
-
-[![Download Release](https://img.shields.io/badge/Download-Release-blue?style=for-the-badge)](https://github.com/marlboro-advance/mpvEx/releases)
-
-Or you can get the stable releases here
-
-[<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroidButtonGreyBorder_nofont.png" height="50" alt="Get it at IzzyOnDroid">](https://apt.izzysoft.de/packages/app.marlboroadvance.mpvex)
-
-### Preview Builds
-For testing purposes only
-
-[![Download Preview Builds](https://img.shields.io/badge/Download-Preview%20Builds-red?style=for-the-badge)](https://marlboro-advance.github.io/mpvEx/)
-
----
-
-## Showcase
-<div class="image-row" align="center">
-  <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/player.png" width="98%" />
-</div>
-
-<div class="image-row" align="center" justify-content="space-between">
-  <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/folderscreen.png" width="23.5%"/>
-  <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/videoscreen.png" width="23.5%"/>
-  <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/about.png" width="23.5%"/>
-  <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/pip.png" width="23.5%"/>
-</div>
-
-<div class="image-row" align="center">
-  <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/framenavigation.png" width="48.5%" />
-  <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/chapters.png" width="48.5%" />
 </div>
 
 ---
 
-## Building
+## 📖 Overview
 
-### Prerequisites
+**JDx Player** is a premium, ad-free Android media player built with Kotlin and Jetpack Compose. It uses **libmpv** as its playback engine (inherited from mpvEx) and extends the base with:
 
-- JDK 17
-- Android SDK with build tools 34.0.0+
-- Git (for version information in builds)
-
-### APK Variants
-
-The app generates multiple APK variants for different CPU architectures:
-
-- **universal**: Works on all devices (larger size)
-- **arm64-v8a**: Modern 64-bit ARM devices (recommended for most users)
-- **armeabi-v7a**: Older 32-bit ARM devices
-- **x86**: Intel/AMD 32-bit devices
-- **x86_64**: Intel/AMD 64-bit devices
+- 🔒 **Privacy Vault** — AES-256-GCM encrypted file storage with SHA-256 filename hashing, secure-erase delete, and internal-only playback
+- 📡 **Wi-Fi Transfer** — LocalSend-inspired HTTP server with QR code pairing, UUID auth token, multipart upload support
+- 🛠️ **Media Toolkit** — Video trimmer, audio extractor, voice changer, and storage cleaner
+- 🎨 **Glassmorphic UI** — Dark theme with gradient feature cards, Material 3 design
+- 💎 **Donation Module** — bKash, PayPal, Telegram, GitHub links with tap-to-copy
 
 ---
 
-## Releases
+## 🙏 Credits & Attribution
 
-### Setting Up Release Signing
+This project is a fork and extension of the following open-source projects. All original copyright notices and license texts are preserved in the source code.
 
-To enable automatic signing for release builds in GitHub Actions, you need to configure the
-following secrets in your GitHub repository:
+### Base Codebase
+- **[mpvEx](https://github.com/marlboro-advance/mpvEx)** by marlboro-advance — MIT License
+  - The entire mpv player integration, Compose UI framework, navigation, file browser, subtitle system, and playback controls are from this project.
+  - Original copyright: Copyright (c) 2024 marlboro-advance
 
-1. Navigate to your repository on GitHub
-2. Go to **Settings** → **Secrets and variables** → **Actions**
-3. Add the following repository secrets:
+### Architectural Inspiration (clean-room reimplementation)
+- **[Namida](https://github.com/idandrd/namida)** by idandrd — MIT License
+  - Inspired the audio library background service architecture and playlist management patterns.
+  - No source code was directly copied; patterns were studied and reimplemented from scratch.
 
-| Secret Name              | Description                                          |
-|--------------------------|------------------------------------------------------|
-| `SIGNING_KEYSTORE`       | Base64-encoded keystore file (`.jks` or `.keystore`) |
-| `SIGNING_KEY_ALIAS`      | The alias name used when creating the keystore       |
-| `SIGNING_STORE_PASSWORD` | Password for the keystore file                       |
-| `KEY_PASSWORD`           | Password for the key (can be same as store password) |
+- **[LocalSend](https://github.com/localsend/localsend)** by Tien Do Nam — MIT License
+  - Inspired the Wi-Fi file transfer protocol (HTTP server + QR pairing + UUID auth).
+  - The transfer implementation in JDx Player is a clean-room reimplementation using NanoHTTPD.
 
-#### Encoding Your Keystore
+- **[Fossify Gallery](https://github.com/FossifyOrg/Gallery)** by FossifyOrg — Apache 2.0
+  - Inspired the Privacy Vault's file hiding pattern (extension stripping, filename hashing, secure-erase).
+  - The vault implementation uses AES-256-GCM encryption (javax.crypto) and SHA-256 hashing (java.security).
 
-To encode your keystore file to base64:
+### Libraries
+- libmpv / mpv-android — GPLv2+
+- NanoHTTPD — BSD-3-Clause
+- ZXing — Apache 2.0
+- Jetpack Compose — Apache 2.0
+- Material 3 Components — Apache 2.0
 
-**Linux/macOS:**
+---
+
+## 📦 Project Structure
+
+```
+jdx-player/
+├── app/src/main/java/app/marlboroadvance/mpvex/
+│   ├── jdx/                        # JDx Player custom features (NEW)
+│   │   ├── JdxHubScreen.kt         # Hub with 4 feature cards (5th tab)
+│   │   ├── vault/VaultScreen.kt     # AES-256 encrypted privacy vault
+│   │   ├── transfer/TransferScreen.kt # LocalSend-inspired Wi-Fi transfer
+│   │   ├── toolkit/ToolkitHomeScreen.kt # Trim, extract, voice change, cleaner
+│   │   └── donation/DonationScreen.kt  # bKash/PayPal/Telegram donation
+│   ├── ui/browser/                  # mpvEx browser screens (from upstream)
+│   ├── ui/player/                   # mpvEx player screens (from upstream)
+│   ├── ui/preferences/              # mpvEx settings (from upstream)
+│   └── ...                          # 200+ other mpvEx source files
+├── gradle/libs.versions.toml        # Version catalog
+└── README.md                        # This file
+```
+
+---
+
+## 🔧 Building
 
 ```bash
-base64 -i your-keystore.jks | tr -d '\n' > keystore.txt
+git clone https://github.com/The-JDdev/jdx-player.git
+cd jdx-player
+./gradlew assembleDebug
+# → app/build/outputs/apk/debug/app-debug.apk
 ```
 
-**Windows (PowerShell):**
-
-```powershell
-[Convert]::ToBase64String([IO.File]::ReadAllBytes("your-keystore.jks")) | Out-File -FilePath keystore.txt -NoNewline
-```
-
-Copy the contents of `keystore.txt` and paste it as the value for the `SIGNING_KEYSTORE` secret.
-
-### Creating a Release
-
-1. Update `versionCode` and `versionName` in `app/build.gradle.kts`
-2. Commit the changes
-3. Create and push a tag:
-   ```bash
-   git tag -a v1.0.0 -m "Release version 1.0.0"
-   git push origin v1.0.0
-   ```
-4. GitHub Actions will automatically build, sign, and create a draft release
-
-### Creating a Preview Release
-
-1. Create and push a preview tag:
-   ```bash
-   git tag -a v1.0.0-preview.1 -m "Preview release"
-   git push origin v1.0.0-preview.1
-   ```
-2. GitHub Actions will create a pre-release automatically
+**Prerequisites:** JDK 17+, Android SDK (compileSdk 36), Android NDK (for libmpv native build)
 
 ---
 
-## Acknowledgments
+## 📄 License
 
-- [mpv-android](https://github.com/mpv-android)
-- [mpvKt](https://github.com/abdallahmehiz/mpvKt)
-- [Next player](https://github.com/anilbeesetti/nextplayer)
-- [Gramophone](https://github.com/FoedusProgramme/Gramophone)
+MIT License — see [LICENSE](LICENSE).
 
----
+The base mpvEx code is MIT-licensed by marlboro-advance. JDx Player custom features (in `app/src/main/java/.../jdx/`) are MIT-licensed by JD.
 
-## Support the Project <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Heart%20with%20Ribbon.png" alt="Heart with Ribbon" width="25" height="25" />
-
-If you find mpvExtended useful, consider supporting the development:
-
-[![UPI](https://img.shields.io/badge/UPI-aadiinarvekar@upi-blue?style=for-the-badge&logo=google-pay&logoColor=white)](upi://pay?pa=aadiinarvekar@upi)
+libmpv is GPLv2+. The combined work complies with both MIT and GPLv2+ terms.
 
 ---
-## Star History <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Star.png" alt="Star" width="25" height="25" />
 
-<a href="https://www.star-history.com/#marlboro-advance/mpvEx&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=marlboro-advance/mpvEx&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=marlboro-advance/mpvEx&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=marlboro-advance/mpvEx&type=date&legend=top-left" />
- </picture>
-</a>
+<div align="center">
+
+**Built by JD**
+
+</div>

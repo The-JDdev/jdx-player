@@ -20,6 +20,7 @@ import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -44,6 +45,11 @@ import app.marlboroadvance.mpvex.ui.browser.folderlist.FolderListScreen
 import app.marlboroadvance.mpvex.ui.browser.networkstreaming.NetworkStreamingScreen
 import app.marlboroadvance.mpvex.ui.browser.playlist.PlaylistScreen
 import app.marlboroadvance.mpvex.ui.browser.recentlyplayed.RecentlyPlayedScreen
+import app.marlboroadvance.mpvex.jdx.JdxHubScreen
+import app.marlboroadvance.mpvex.jdx.vault.VaultScreen
+import app.marlboroadvance.mpvex.jdx.transfer.TransferScreen
+import app.marlboroadvance.mpvex.jdx.toolkit.ToolkitHomeScreen
+import app.marlboroadvance.mpvex.jdx.donation.DonationScreen
 import app.marlboroadvance.mpvex.ui.browser.selection.SelectionManager
 import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
@@ -210,6 +216,12 @@ object MainScreen : Screen {
               selected = selectedTab == 3,
               onClick = { selectedTab = 3 }
             )
+            NavigationBarItem(
+              icon = { Icon(Icons.Filled.Star, contentDescription = "JDx") },
+              label = { Text("JDx") },
+              selected = selectedTab == 4,
+              onClick = { selectedTab = 4 }
+            )
           }
         }
       }
@@ -287,6 +299,7 @@ object MainScreen : Screen {
               1 -> RecentlyPlayedScreen.Content()
               2 -> PlaylistScreen.Content()
               3 -> NetworkStreamingScreen.Content()
+              4 -> JdxTabContent()
             }
           }
         }
@@ -297,3 +310,26 @@ object MainScreen : Screen {
 
 // CompositionLocal for navigation bar height
 val LocalNavigationBarHeight = compositionLocalOf { 0.dp }
+
+/**
+ * JDx tab content — manages sub-screen navigation within the JDx tab.
+ * Shows the hub by default, with navigation to Vault, Transfer, Toolkit, Donation.
+ */
+@Composable
+private fun JdxTabContent() {
+  var jdxSubScreen by remember { mutableStateOf<JdxSubScreen>(JdxSubScreen.Hub) }
+  when (jdxSubScreen) {
+    JdxSubScreen.Hub -> JdxHubScreen(
+      onOpenVault = { jdxSubScreen = JdxSubScreen.Vault },
+      onOpenTransfer = { jdxSubScreen = JdxSubScreen.Transfer },
+      onOpenToolkit = { jdxSubScreen = JdxSubScreen.Toolkit },
+      onOpenAbout = { jdxSubScreen = JdxSubScreen.Donation },
+    )
+    JdxSubScreen.Vault -> VaultScreen(onBack = { jdxSubScreen = JdxSubScreen.Hub })
+    JdxSubScreen.Transfer -> TransferScreen(onBack = { jdxSubScreen = JdxSubScreen.Hub })
+    JdxSubScreen.Toolkit -> ToolkitHomeScreen(onBack = { jdxSubScreen = JdxSubScreen.Hub })
+    JdxSubScreen.Donation -> DonationScreen(onBack = { jdxSubScreen = JdxSubScreen.Hub })
+  }
+}
+
+private enum class JdxSubScreen { Hub, Vault, Transfer, Toolkit, Donation }
